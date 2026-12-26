@@ -1,0 +1,12 @@
+{
+  "name": "vet402",
+  "plugins": [
+    {
+      "name": "vet402",
+      "source": {
+        "source": "local",
+        "path": "./"
+      }
+    }
+  ]
+}

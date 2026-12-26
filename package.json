@@ -1,0 +1,30 @@
+{
+  "name": "vet402-codex",
+  "version": "0.1.0",
+  "description": "Check vet402 public purchase records before Codex pays x402 or MPP URLs",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vet402/vet402-codex.git"
+  },
+  "homepage": "https://vet402.com",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "files": [
+    ".agents",
+    ".codex-plugin",
+    "hooks",
+    "mcp",
+    "vendor",
+    "client.ts",
+    "config.ts",
+    "policy.ts",
+    "CORE_VERSION",
+    "SOURCES.md"
+  ],
+  "scripts": {
+    "test": "node --experimental-strip-types --test --test-concurrency=1 tests/*.test.ts"
+  }
+}

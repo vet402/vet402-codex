@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|mcp__.+)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --experimental-strip-types \"${PLUGIN_ROOT}/hooks/pre_tool_use.mjs\"",
+            "timeout": 30,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "vet402",
+  "version": "0.1.0",
+  "description": "Look up vet402 public purchase records before Codex pays an x402 or MPP URL",
+  "license": "MIT",
+  "keywords": ["x402", "payments", "usdc", "mcp", "agents"],
+  "hooks": "./hooks/hooks.json",
+  "mcpServers": {
+    "vet402": {
+      "command": "node",
+      "args": ["--experimental-strip-types", "mcp/server.mjs"],
+      "cwd": ".",
+      "env_vars": ["VET402_CODEX_API", "VET402_CODEX_API_KEY"],
+      "startup_timeout_sec": 60
+    }
+  },
+  "interface": {
+    "displayName": "vet402",
+    "shortDescription": "Block risky x402 payments using vet402 purchase records"
+  }
+}
