@@ -60,10 +60,17 @@ async function hook(tool_name: string, tool_input: unknown, env: Record<string, 
 const bash = (command: string, env?: Record<string, string>) => hook("Bash", { command }, env)
 
 describe("shell payments, named Bash by Codex", () => {
+  it("link-cli checkout names no seller, so it stops without a lookup", async () => {
+    const r = await bash("link-cli ucp checkout complete chk_1 --spend-request-id lsrq_1 --business network_x")
+    assert.deepEqual([r.ran, r.requests], [false, 0])
+    assert.equal((await bash("link-cli auth status")).ran, true)
+  })
   for (const [name, wrap] of Object.entries({
     tempo: (u: string) => `tempo request ${u}`,
     mppx: (u: string) => `mppx ${u}`,
     npx: (u: string) => `npx -y agentcash fetch ${u}`,
+    "link-cli": (u: string) => `link-cli mpp pay ${u}`,
+    "npx link-cli": (u: string) => `npx -y @stripe/link-cli mpp pay ${u} --method POST`,
     "sh -c": (u: string) => `sh -c 'tempo request ${u}'`,
     "&&": (u: string) => `git status && tempo request ${u}`,
     newline: (u: string) => `git status\ntempo request ${u}`,

@@ -51,7 +51,7 @@ async function handle(msg) {
         result: {
           protocolVersion: PROTOCOL,
           capabilities: { tools: {} },
-          serverInfo: { name: "vet402-codex", version: "0.1.0" },
+          serverInfo: { name: "vet402-codex", version: "0.1.1" },
         },
       })
       return

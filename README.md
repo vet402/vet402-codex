@@ -53,7 +53,7 @@ An agent that can write to your home folder can change these settings: here for 
 
 ## What is checked
 
-- Shell commands that call `tempo request`, `mppx`, `agentcash`, `x402-proxy` or `awal x402 pay`, also through `npx`, `sh -c`, `&&` and several lines.
+- Shell commands that call `tempo request`, `mppx`, `agentcash`, `x402-proxy`, `awal x402 pay`, or Stripe Link (`link-cli mpp pay`, `link-cli ucp checkout complete`), also through `npx`, `sh -c`, `&&` and several lines.
 - MCP tools named `x402_pay`, `x402_pay_tool` or `pay_fetch` on any server. `x402_pay_tool` names no URL, so it always stops.
 - The same calls inside Code Mode.
 
@@ -85,5 +85,11 @@ The seller's URL without user name, query or fragment, and the HTTP method. `vet
 ```bash
 codex plugin remove vet402@vet402 && codex plugin marketplace remove vet402
 ```
+
+## Changes (0.1.1)
+
+- Shell guards now spot Stripe Link payment commands such as `link-cli mpp pay` and `link-cli ucp checkout complete`, including common `npx` and `pnpm` forms.
+- Payments inside `package.json` scripts or your own wrapper scripts are still not seen.
+- Bundled `@vet402/guard-core` is updated (see `CORE_VERSION`).
 
 MIT license. Includes `@vet402/guard-core` in `vendor/guard-core` (see `CORE_VERSION`). Tested with Codex CLI 0.180.0.
