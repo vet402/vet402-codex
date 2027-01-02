@@ -1,6 +1,6 @@
 {
   "name": "vet402-codex",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Check vet402 public purchase records before Codex pays x402 or MPP URLs",
   "type": "module",
   "license": "MIT",
@@ -19,6 +19,7 @@
     "mcp",
     "vendor",
     "client.ts",
+    "find_format.ts",
     "config.ts",
     "policy.ts",
     "CORE_VERSION",

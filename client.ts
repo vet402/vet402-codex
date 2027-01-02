@@ -10,7 +10,7 @@ import {
 } from "./vendor/guard-core/index.js"
 import { apiBase, apiKey } from "./config.ts"
 
-export const VERSION = "0.1.1"
+export const VERSION = "0.1.2"
 
 let configured = false
 
