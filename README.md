@@ -88,8 +88,9 @@ codex plugin remove vet402@vet402 && codex plugin marketplace remove vet402
 
 ## Changes (0.1.2)
 
-- `vet402_find_sellers` keeps sellers from the 90-day find window when the 30-day delivery count is zero, and adds English notes for the agent when that happens.
-- Bundled `@vet402/guard-core` is updated (see `CORE_VERSION`).
+- `vet402_find_sellers` now returns sellers from the last 90 days when none match in the last 30. Before, it answered that nothing matched.
+- Search results now include the date of the last delivery, and a note when that is more than 30 days ago or when words from your query were not found.
+- Payment checks are unchanged. Bundled `@vet402/guard-core` is updated (see `CORE_VERSION`).
 
 ## Changes (0.1.1)
 
